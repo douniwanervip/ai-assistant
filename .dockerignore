@@ -1,0 +1,38 @@
+# 版本控制
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 项目数据
+data/
+logs/
+*.db
+
+# 开发文件
+.vscode/
+.idea/
+.env
+.env.local
+
+# 构建产物
+dist/
+build/
+
+# 文档
+docs/
+
+# 测试
+tests/
+
+# 其他
+.DS_Store
+Makefile

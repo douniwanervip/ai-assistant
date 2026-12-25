@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ai-assistant:dev
+    container_name: ai-api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV=dev
+      - API_KEY=${API_KEY:-dev-key}
+      - LOG_LEVEL=INFO
+      - AUTO_CREATE_TABLES=true
+      - DATABASE_URL=sqlite:///data/assistant.db
+    volumes:
+      # 开发时挂载源码（热更新）
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./logs:/app/logs
+    command: uvicorn ai_assistant.api.app:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped

@@ -1,0 +1,18 @@
+# 已有
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+data/
+logs/
+.vscode/
+.DS_Store
+
+# 新增
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
