@@ -1,0 +1,52 @@
+name: Deploy
+
+on:
+  push:
+    tags: ["v*"]           # 只在大版本 tag 时部署
+
+  workflow_dispatch:        # 也支持手动触发
+    inputs:
+      environment:
+        description: "部署环境"
+        required: true
+        default: "production"
+        type: choice
+        options:
+          - production
+          - staging
+
+jobs:
+  deploy:
+    name: 部署到服务器
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: 部署
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script: |
+            set -e
+            cd /opt/ai-assistant
+
+            echo "=== 拉取最新代码 ==="
+            git pull origin main
+
+            echo "=== 拉取最新镜像 ==="
+            docker compose -f docker-compose.prod.yml pull
+
+            echo "=== 重启服务 ==="
+            docker compose -f docker-compose.prod.yml up -d
+
+            echo "=== 清理旧镜像 ==="
+            docker image prune -f
+
+            echo "=== 检查健康状态 ==="
+            sleep 5
+            curl -f http://localhost:8000/health/ready || exit 1
+
+            echo "=== 部署完成 ==="
