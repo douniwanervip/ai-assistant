@@ -35,6 +35,9 @@ ENV PATH="/opt/venv/bin:$PATH" \
 # 复制源码
 COPY --chown=app:app src/ ./src/
 
+# 创建数据与日志目录并授权给 app 用户
+RUN mkdir -p /app/data /app/logs && chown -R app:app /app/data /app/logs
+
 USER app
 EXPOSE 8000
 
