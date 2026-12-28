@@ -38,7 +38,7 @@ def sample_session():
     s = Session(session_id="test-001", title="测试会话")
     s.messages = [
         Message(role="user", content="你好"),
-        Message(role="assistant", content="你好呀"),
+        Message(role="assistant", content="你好呀，我是 AI 助手"),
         Message(role="user", content="Python 是什么"),
     ]
     return s

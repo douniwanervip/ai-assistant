@@ -107,7 +107,7 @@ class SessionStorageORM:
         stmt = (
             select(SessionModel.id, SessionModel.title, SessionModel.updated_at)
             .join(MessageModel, MessageModel.session_id == SessionModel.id)
-            .where(MessageModel.content.like(f"%{keyword}"))
+            .where(MessageModel.content.like(f"%{keyword}%"))
             .distinct()
             .order_by(SessionModel.updated_at.desc())
             .limit(limit)

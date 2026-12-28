@@ -116,7 +116,16 @@ def list_sessions(
     # #3.写缓存
     # _sessions_cache["all"] = result
     return PageResponse(
-        items = [SessionInfo(**item) for item in items],
+        items = [
+            SessionInfo(
+                id=item["id"],
+                title=item.get("title"),
+                message_count=item.get("message_count", item.get("count", 0)),
+                created_at=item.get("created_at"),
+                updated_at=item.get("updated_at"),
+                    )
+                    for item in items
+        ],
         total = total,
         skip = skip,
         limit = limit,

@@ -14,14 +14,14 @@ class TestListSessions:
         response = client.get("/api/sessions")
         assert response.status_code == 200
         data = response.json()
-        assert data["sessions"] == []
+        assert data["items"] == []
         assert data["total"] == 0
 
     def test_list_with_sessions(self, client, sample_session_data):
         response = client.get("/api/sessions")
         data = response.json()
         assert data["total"] == 1
-        assert data["sessions"][0]["id"] == sample_session_data
+        assert data["items"][0]["id"] == sample_session_data
 
 
 class TestGetSession:
