@@ -1,8 +1,8 @@
 """数据模型"""
-from pydantic import BaseModel, Field
-from typing import Literal
 from datetime import datetime
+from typing import Literal
 
+from pydantic import BaseModel, Field
 
 Role = Literal["system", "user", "assistant"]
 

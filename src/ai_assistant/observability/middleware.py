@@ -1,11 +1,11 @@
 """可观测性中间件"""
 import time
 import uuid
+
 import structlog
 from fastapi import Request
-from fastapi.responses import Response
 
-from .metrics import HTTP_REQUESTS, HTTP_LATENCY, HTTP_ACTIVE, HTTP_EXCEPTIONS
+from .metrics import HTTP_ACTIVE, HTTP_EXCEPTIONS, HTTP_LATENCY, HTTP_REQUESTS
 
 
 def register_observability_middlewares(app):

@@ -1,9 +1,9 @@
 """认证"""
 import os
 import secrets
-from fastapi import Depends, HTTPException, Security
-from fastapi.security import APIKeyHeader
 
+from fastapi import HTTPException, Security
+from fastapi.security import APIKeyHeader
 
 api_key_header = APIKeyHeader(name="X-API-Key", auto_error=False)
 

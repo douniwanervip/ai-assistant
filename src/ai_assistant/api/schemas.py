@@ -1,8 +1,8 @@
 """API 请求/响应模型"""
-from pydantic import BaseModel, Field
 from datetime import datetime
-from typing import Literal,Generic,TypeVar
+from typing import Generic, Literal, TypeVar
 
+from pydantic import BaseModel, Field
 
 Role = Literal["system", "user", "assistant"]
 T = TypeVar("T")

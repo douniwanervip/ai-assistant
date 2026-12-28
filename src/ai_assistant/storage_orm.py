@@ -1,10 +1,11 @@
 """SQLAlchemy 版存储"""
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
-from sqlalchemy import select, func, or_
 
-from .models import Session as SessionDTO, Message
-from .orm_models import SessionModel, MessageModel
 from .logger import get_logger
+from .models import Message
+from .models import Session as SessionDTO
+from .orm_models import MessageModel, SessionModel
 
 logger = get_logger(__name__)
 

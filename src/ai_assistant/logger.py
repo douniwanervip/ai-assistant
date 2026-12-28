@@ -1,7 +1,7 @@
 """日志工具"""
 import logging
 import logging.handlers
-from pathlib import Path
+
 from .config import config
 
 _INITIALIZED = False

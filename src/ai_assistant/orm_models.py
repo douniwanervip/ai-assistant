@@ -1,10 +1,13 @@
 """SQLAlchemy 模型定义"""
 import json
 from datetime import datetime
-from sqlalchemy import String, Integer, DateTime, ForeignKey, Text, Index
+
+from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, Text
 from sqlalchemy.orm import (
-    DeclarativeBase, Mapped, mapped_column,
-    relationship, selectinload,
+    DeclarativeBase,
+    Mapped,
+    mapped_column,
+    relationship,
 )
 
 

@@ -1,16 +1,15 @@
 """依赖注入"""
 # 别忘导入 Depends
-from fastapi import Depends
+from collections.abc import Generator
 from functools import lru_cache
-from typing import Generator
 
+from fastapi import Depends
 from sqlalchemy.orm import Session
 
-from ..db_orm import get_db, DatabaseORM
-from ..storage_orm import SessionStorageORM
+from ..db_orm import DatabaseORM, get_db
 from ..llm import MockLLMClient
 from ..memory import MemoryManager
-from ..config import config
+from ..storage_orm import SessionStorageORM
 
 
 @lru_cache

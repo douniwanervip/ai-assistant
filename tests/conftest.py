@@ -8,8 +8,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from ai_assistant.db_orm import DatabaseORM
+from ai_assistant.models import Message, Session
 from ai_assistant.storage_orm import SessionStorageORM
-from ai_assistant.models import Session, Message
 
 
 @pytest.fixture

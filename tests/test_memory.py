@@ -1,14 +1,14 @@
 """测试记忆系统"""
 import pytest
+
 from ai_assistant.memory import (
     MemoryManager,
     Summary,
-    estimate_tokens,
     estimate_message_tokens,
     estimate_messages_tokens,
+    estimate_tokens,
 )
 from ai_assistant.models import Message
-
 
 # ============ Token 估算 ============
 

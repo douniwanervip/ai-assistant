@@ -1,9 +1,11 @@
 """斜杠命令处理"""
-from .ui import (
-    print_info, print_error, print_success,
-    print_session_list,
-)
 from .logger import get_logger
+from .ui import (
+    print_error,
+    print_info,
+    print_session_list,
+    print_success,
+)
 
 logger = get_logger(__name__)
 
@@ -103,7 +105,7 @@ class CommandHandler:
     def cmd_memory(self, args: str) -> bool:
         mem = self.app.memory
         prof = self.app.profile
-        print_info(f"记忆状态：")
+        print_info("记忆状态：")
         print_info(f"  消息总数: {self.app.session.message_count}")
         print_info(f"  摘要段数: {len(mem.summaries)}")
         print_info(f"  摘要 tokens: {mem.total_summary_tokens}")
@@ -133,7 +135,6 @@ class CommandHandler:
         return False
 
     def cmd_export(self, args: str) -> bool:
-        from pathlib import Path
         from .config import config
 
         session = self.app.session
@@ -178,6 +179,7 @@ class CommandHandler:
             return False
 
         from rich.table import Table
+
         from .ui import console
 
         table = Table(title=f"搜索结果: {args}", header_style="bold cyan")

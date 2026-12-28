@@ -1,24 +1,24 @@
 """API 路由"""
-from fastapi import APIRouter, Depends,Query
-
-from ..models import Session as SessionModel
-from ..storage_orm import SessionStorageORM
-from ..llm import LLMError as LLMException
-from .schemas import (
-    ChatRequest, ChatResponse,
-    SessionInfo, SessionListResponse,
-    SessionDetail, MessageInfo,
-    PageResponse,
-)
-from .deps import get_storage, get_llm, get_memory
-from .auth import optional_auth
-from .exceptions import NotFoundError, LLMError
-from .middleware import _stats
 from cachetools import TTLCache
+from fastapi import APIRouter, Depends, Query
 
+from ..llm import LLMError as LLMException
+from ..models import Session as SessionModel
 from ..observability.logging import get_struct_logger
 from ..observability.metrics import SESSION_OPERATIONS
-from .exceptions import NotFoundError
+from ..storage_orm import SessionStorageORM
+from .auth import optional_auth
+from .deps import get_llm, get_memory, get_storage
+from .exceptions import LLMError, NotFoundError
+from .middleware import _stats
+from .schemas import (
+    ChatRequest,
+    ChatResponse,
+    MessageInfo,
+    PageResponse,
+    SessionDetail,
+    SessionInfo,
+)
 
 logger = get_struct_logger(__name__)
 router = APIRouter(prefix="/api", tags=["assistant"], dependencies=[Depends(optional_auth)])

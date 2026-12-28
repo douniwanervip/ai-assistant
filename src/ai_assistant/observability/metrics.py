@@ -1,6 +1,5 @@
 """指标定义"""
-from prometheus_client import Counter, Histogram, Gauge
-
+from prometheus_client import Counter, Gauge, Histogram
 
 # HTTP 指标
 HTTP_REQUESTS = Counter(

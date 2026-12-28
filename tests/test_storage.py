@@ -1,7 +1,8 @@
 """测试存储层"""
 import pytest
-from ai_assistant.models import Session, Message
 from sqlalchemy import text
+
+from ai_assistant.models import Message, Session
 
 
 class TestSaveAndLoad:
@@ -107,7 +108,8 @@ class TestDelete:
         storage.delete(sample_session.session_id)
 
         # 直接查 messages 表确认
-        from sqlalchemy import select, func
+        from sqlalchemy import func, select
+
         from ai_assistant.orm_models import MessageModel
         count = storage.session.scalar(select(func.count(MessageModel.id)))
         assert count == 0

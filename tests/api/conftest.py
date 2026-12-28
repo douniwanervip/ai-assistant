@@ -1,18 +1,20 @@
 """API 测试专用 fixture"""
+
 import pytest
-from pathlib import Path
 from fastapi.testclient import TestClient
-from sqlalchemy.orm import Session
 
 from ai_assistant.api.app import app
-from ai_assistant.api.deps import (
-    get_database, get_db_session, get_llm, get_memory,
-)
 from ai_assistant.api.auth import optional_auth
+from ai_assistant.api.deps import (
+    get_database,
+    get_db_session,
+    get_llm,
+    get_memory,
+)
 from ai_assistant.db_orm import DatabaseORM
-from ai_assistant.orm_models import Base
 from ai_assistant.llm import MockLLMClient
 from ai_assistant.memory import MemoryManager
+from ai_assistant.orm_models import Base
 
 
 @pytest.fixture
@@ -54,7 +56,6 @@ def fake_llm():
 @pytest.fixture
 def client(test_db,fake_llm):
     """测试客户端（覆盖所有依赖）"""
-    from sqlalchemy.orm import sessionmaker
 
     #1. 覆盖数据库
     def override_get_database():

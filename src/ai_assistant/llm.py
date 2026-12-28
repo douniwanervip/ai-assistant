@@ -1,19 +1,17 @@
 """LLM 客户端 - Mock 版本"""
 import asyncio
-import time
 import random
-from typing import AsyncIterator
+import time
+from collections.abc import AsyncIterator
 
-from .observability.metrics import LLM_CALLS, LLM_TOKENS, LLM_LATENCY
 from .observability.logging import get_struct_logger
-
+from .observability.metrics import LLM_CALLS, LLM_LATENCY, LLM_TOKENS
 
 logger = get_struct_logger(__name__)
 
 
 class LLMError(Exception):
     """LLM 调用失败"""
-    pass
 
 
 class MockLLMClient:
@@ -112,7 +110,7 @@ class MockLLMClient:
         if "你好" in prompt or "hi" in prompt.lower() or "hello" in prompt.lower():
             return "你好！我是一个模拟的 AI 助手。虽然我暂时不会真正思考，但你可以拿我测试整个对话流程。"
 
-        if prompt.endswith("?") or prompt.endswith("？"):
+        if prompt.endswith(("?", "？")):
             return (
                 f"这是个好问题！你问的是「{prompt}」。"
                 f"等 Day 46 我接入真正的大模型后，就能给你像样的答案了。"

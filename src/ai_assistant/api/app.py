@@ -1,18 +1,17 @@
 """FastAPI 应用"""
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
-from prometheus_client import generate_latest, CONTENT_TYPE_LATEST
+from fastapi.responses import Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
-from ..logger import get_logger
-from ..observability.logging import setup_structlog, get_struct_logger
+from ..observability.logging import get_struct_logger, setup_structlog
 from ..observability.middleware import register_observability_middlewares
-from .routes import health_router, router
 from .deps import get_db
-from .middleware import register_middlewares
 from .error_handlers import register_error_handlers
-
+from .middleware import register_middlewares
+from .routes import router
 
 logger = get_struct_logger(__name__)
 

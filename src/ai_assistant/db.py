@@ -1,8 +1,7 @@
 """SQLite 数据库封装"""
 import sqlite3
-from pathlib import Path
 from contextlib import contextmanager
-from typing import Any
+from pathlib import Path
 
 from .logger import get_logger
 

@@ -1,11 +1,12 @@
 """中间件集合"""
-from collections import defaultdict
 import time
 import uuid
+from collections import defaultdict
+
 from fastapi import Request
 from fastapi.responses import JSONResponse
-from ..logger import get_logger
 
+from ..logger import get_logger
 
 logger = get_logger(__name__)
 

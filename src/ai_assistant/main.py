@@ -4,7 +4,7 @@ import asyncio
 import sys
 
 from .config import config
-from .logger import setup_logging, get_logger
+from .logger import get_logger, setup_logging
 from .session import AIAssistant
 
 

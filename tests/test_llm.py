@@ -1,7 +1,9 @@
 """测试 LLM 客户端"""
+from unittest.mock import AsyncMock
+
 import pytest
-from unittest.mock import AsyncMock,patch
-from ai_assistant.llm import MockLLMClient,LLMError
+
+from ai_assistant.llm import LLMError, MockLLMClient
 
 
 class TestMockLLMClient:

@@ -1,17 +1,16 @@
 """SQLAlchemy 数据库封装（生产级）"""
 import os
-from pathlib import Path
+from collections.abc import Generator
 from contextlib import contextmanager
-from typing import Generator
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from .orm_models import Base
 from .config import config
 from .logger import get_logger
+from .orm_models import Base
 
 logger = get_logger(__name__)
 

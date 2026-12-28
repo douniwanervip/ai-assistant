@@ -1,10 +1,8 @@
 """结构化日志配置"""
 import logging
-import sys
-import structlog
 from pathlib import Path
 
-from ..config import config
+import structlog
 
 
 def setup_structlog(level: str="INFO",log_file: Path | None = None):

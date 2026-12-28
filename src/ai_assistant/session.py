@@ -1,26 +1,29 @@
 """应用主逻辑（v2：带记忆）"""
-import uuid
 import asyncio
-from .models import Session, Message
-from .llm import MockLLMClient, LLMError
+import uuid
+
 from .commands import CommandHandler
-from .memory import MemoryManager, UserProfile, estimate_messages_tokens
-from .ui import (
-    print_user, print_assistant, print_error, print_info,
-    print_streaming_start, print_streaming_chunk, print_streaming_end,
-    read_input, print_banner,
-)
-from .logger import get_logger
+from .config import config
 
 # from .db import Database
 # from .storage_db import SessionStorageDB
-
 from .db_orm import DatabaseORM
+from .llm import LLMError, MockLLMClient
+from .logger import get_logger
+from .memory import MemoryManager, UserProfile, estimate_messages_tokens
+from .models import Session
 from .storage_orm import SessionStorageORM
-from .config import config
-
-
-
+from .ui import (
+    print_assistant,
+    print_banner,
+    print_error,
+    print_info,
+    print_streaming_chunk,
+    print_streaming_end,
+    print_streaming_start,
+    print_user,
+    read_input,
+)
 
 logger = get_logger(__name__)
 

@@ -1,9 +1,9 @@
 """记忆系统"""
-from typing import Optional
 from dataclasses import dataclass, field
 from datetime import datetime
-from .orm_models import MessageModel
+
 from .logger import get_logger
+from .orm_models import MessageModel
 
 logger = get_logger(__name__)
 
@@ -229,7 +229,7 @@ class UserProfile:
         self.data[key] = value
         logger.info(f"用户画像更新: {key} = {value}")
 
-    def get(self, key: str, default: str = None) -> Optional[str]:
+    def get(self, key: str, default: str | None = None) -> str | None:
         return self.data.get(key, default)
 
     def remove(self, key: str):

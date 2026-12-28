@@ -1,10 +1,9 @@
 """认证测试"""
-import os
 import pytest
 from fastapi.testclient import TestClient
 
 from ai_assistant.api.app import app
-from ai_assistant.api.deps import get_database, get_db_session, get_llm, get_memory
+from ai_assistant.api.deps import get_database, get_db_session, get_llm
 
 
 @pytest.fixture
