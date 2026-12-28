@@ -1,5 +1,5 @@
 # ============ Stage 1: 构建 ============
-FROM python:3.11-slim AS builder
+FROM docker.1ms.run/library/python:3.11-slim AS builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ RUN python -m venv /opt/venv && \
 
 
 # ============ Stage 2: 运行 ============
-FROM python:3.11-slim
+FROM docker.1ms.run/library/python:3.11-slim
 
 # 非 root
 RUN groupadd -r app && useradd -r -g app app
