@@ -10,7 +10,7 @@ services:
     restart: always
 
   nginx:
-    image: nginx:alpine
+    image: docker.1ms.run/library/nginx:latest
     container_name: ai-nginx
     ports:
       - "80:80"
