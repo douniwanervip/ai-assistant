@@ -11,8 +11,7 @@ from ..observability.middleware import register_observability_middlewares
 from .deps import get_db
 from .error_handlers import register_error_handlers
 from .middleware import register_middlewares
-
-from .routes import router,health_router
+from .routes import health_router, router
 
 logger = get_struct_logger(__name__)
 
