@@ -11,7 +11,8 @@ from ..observability.middleware import register_observability_middlewares
 from .deps import get_db
 from .error_handlers import register_error_handlers
 from .middleware import register_middlewares
-from .routes import router
+
+from .routes import router,health_router
 
 logger = get_struct_logger(__name__)
 
@@ -56,6 +57,7 @@ def create_app() -> FastAPI:
     register_error_handlers(app)
 
     # 4. 路由
+    app.include_router(health_router)
     app.include_router(router)
     
     #============ 可观测性接口 =================
