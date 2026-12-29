@@ -64,7 +64,7 @@ class TestApiKey:
 
     def test_health_no_auth_required(self, auth_client):
         """健康检查不需要认证"""
-        response = auth_client.get("/health")
+        response = auth_client.get("/api/health")
         assert response.status_code == 200
 
     def test_no_env_key_skips_auth(self, test_db, fake_llm, monkeypatch):
